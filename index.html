@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para alguien especial ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Lluvia de Corazones */
+        .heart {
+            position: absolute;
+            top: -10px;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* Pantalla de Inicio (Sobre) */
+        #pantalla-sobre {
+            text-align: center;
+            z-index: 20;
+            transition: opacity 1s ease;
+        }
+        .envelope {
+            font-size: 100px;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .btn-abrir {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: #d63384;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #ffcad4;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Pantalla Pregunta */
+        #pantalla-pregunta { display: none; }
+        h1 { font-family: 'Great Vibes', cursive; color: #d63384; font-size: 3rem; margin-bottom: 20px; }
+        .buttons { margin-top: 40px; height: 60px; position: relative; }
+        .btn-main {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+        }
+        #si { background: #ff4d6d; color: white; margin-right: 10px; }
+        #no { background: #adb5bd; color: white; position: absolute; }
+
+        /* Pantalla Dedicatoria Final */
+        #carta-final {
+            display: none;
+            animation: fadeIn 1.5s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .dedicatoria-texto {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #4a4a4a;
+            white-space: pre-line; /* Mantiene los saltos de línea */
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Fotos */
+        .fotos-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .foto-marco {
+            background: white;
+            padding: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: 0.3s;
+            width: 45%;
+        }
+        .foto-marco:nth-child(2) { transform: rotate(3deg); }
+        .foto-marco img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .foto-marco:hover { transform: rotate(0deg) scale(1.05); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-sobre">
+        <div class="envelope" onclick="abrirCarta()">✉️</div>
+        <p style="color: #d63384; font-weight: bold; font-size: 1.2rem;">Eiko ❤️ tienes una cartita pendiente...</p>
+        <button class="btn-abrir" onclick="abrirCarta()">ABRIR</button>
+    </div>
+
+    <div id="pantalla-pregunta" class="container">
+        
+        <div id="contenido-pregunta">
+            <p style="font-size: 1.2rem; color: #d63384;">✨ Hola, mi chinita hermosa ✨</p>
+            <h1>¿Quieres ser mi San Valentín ❤️?</h1>
+            <div class="buttons">
+                <button id="si" class="btn-main" onclick="mostrarDedicatoria()">¡SÍ!</button>
+                <button id="no" class="btn-main" onmouseover="moverBotonNo()">No</button>
+            </div>
+        </div>
+
+        <div id="carta-final">
+            <h1>¡Gracias por decir que sí! ❤️</h1>
+            
+            <div class="fotos-container">
+                <div class="foto-marco">
+                    <img src="foto1.jpg" alt="Momento 1">
+                </div>
+                <div class="foto-marco">
+                    <img src="foto2.jpg" alt="Momento 2">
+                </div>
+            </div>
+
+            <p class="dedicatoria-texto">
+                Escribí esto pensando en lo mucho que significas para mí. 
+                No solo por lo momentos que estamos pasando, sino también por la calma que traes a mis días.
+
+                Estar contigo me ha enseñado que el amor no siempre hace ruido, 
+                a veces simplemente se siente... y se siente bonito. 
+                Me alegra tenerte en mi vida.
+
+                Que sigamos creando nuestra historia de amor, el 14 de febrero será un día lleno de momentos hermosos.
+            </p>
+            
+            <p style="font-size: 1.5rem; color: #d63384;">✨💌✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Lluvia de corazones
+        function crearCorazon() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(crearCorazon, 300);
+
+        function abrirCarta() {
+            document.getElementById('pantalla-sobre').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('pantalla-sobre').style.display = 'none';
+                document.getElementById('pantalla-pregunta').style.display = 'block';
+            }, 500);
+        }
+
+        function moverBotonNo() {
+            const btnNo = document.getElementById('no');
+            const x = Math.random() * (window.innerWidth - btnNo.clientWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.clientHeight);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function mostrarDedicatoria() {
+            document.getElementById('contenido-pregunta').style.display = 'none';
+            document.getElementById('carta-final').style.display = 'block';
+            setInterval(crearCorazon, 100); // Intensifica corazones
+        }
+    </script>
+</body>
+</html>
